@@ -1,13 +1,7 @@
 import React from 'react'
-import { FaGraduationCap, FaMapMarkerAlt, FaCode, FaArrowDown } from 'react-icons/fa';
+import { FaGraduationCap, FaMapMarkerAlt, FaCode } from 'react-icons/fa';
 
 const About: React.FC = () => {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
   const education = [
     {
       degree: "Master of Computer Applications (MCA)",
@@ -16,9 +10,9 @@ const About: React.FC = () => {
       icon: <FaGraduationCap />,
     },
     {
-      degree: "BSc Computer Science",
-      institution: "SRPAAB College, Pathankot, Punjab",
-      batch: "",
+      degree: "B.Sc Computer Science",
+      institution: "Guru Nanak Dev University, Amritsar",
+      batch: "2016 - 2019",
       icon: <FaGraduationCap />,
     },
   ];
@@ -41,10 +35,13 @@ const About: React.FC = () => {
             </div>
             <h3 className="text-xl font-bold text-gray-800">Who I Am</h3>
           </div>
-          <p className="text-gray-600 text-base leading-relaxed">
-            I am a <span className="text-blue-600 font-semibold">Software Engineer</span> at <span className="text-red-500 font-semibold">S&P Global</span> with 1+ year of experience 
-            building scalable web applications using React.js, .NET, and cloud technologies (GCP, Kubernetes). 
-            Proven ability to debug APIs, improve system reliability, and deliver production-ready features.
+                    <p className="text-gray-600 text-base leading-relaxed">
+            I’m a <span className="text-blue-600 font-semibold">Software Engineer</span>{" "}
+            with over a year of experience in full-stack development and SQL optimization.
+            At <span className="text-red-500 font-semibold">S&amp;P Global</span>, I built
+            React.js components, debugged .NET APIs, and increased unit test coverage to 80%.
+            At <span className="text-red-500 font-semibold">Innodata</span>, I optimized
+            PostgreSQL and MySQL queries and fixed issues that affected data accuracy.
           </p>
         </div>
 

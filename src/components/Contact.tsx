@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import { FaPhone, FaEnvelope, FaLinkedin, FaMapMarkerAlt, FaPaperPlane, FaSpinner, FaCheck } from "react-icons/fa";
 import emailjs from '@emailjs/browser';
 
@@ -14,7 +14,7 @@ const EMAILJS_TEMPLATE_ID = "template_dkb29i7"; // e.g., "template_xyz789"
 const EMAILJS_PUBLIC_KEY = "e6gzpGBcteQE8nZzk";   // e.g., "abcdefghijklmnop"
 
 const Contact: React.FC = () => {
-  const formRef = useRef<HTMLFormElement>(null);
+  // const formRef = useRef<HTMLFormElement>(null);
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",

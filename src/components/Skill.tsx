@@ -4,7 +4,7 @@ import {
   SiAngular, SiDotnet, SiGit, SiReact, SiDocker, SiKubernetes,
   SiMongodb, SiPostgresql, SiGithub
 } from 'react-icons/si';
-import { FaDatabase, FaCode, FaLaptopCode, FaServer, FaCloud, FaMobileAlt } from 'react-icons/fa';
+import { FaDatabase, FaCode, FaLaptopCode, FaCloud, FaMobileAlt } from 'react-icons/fa';
 
 interface Skill {
   name: string;
