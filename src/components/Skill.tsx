@@ -2,7 +2,7 @@ import React from 'react';
 import { 
   SiCplusplus, SiJavascript, SiTypescript, SiCsharp,
   SiAngular, SiDotnet, SiGit, SiReact, SiDocker, SiKubernetes,
-  SiMongodb, SiPostgresql, SiGithub
+  SiMongodb, SiPostgresql, SiGithub, SiMysql, SiSpringboot
 } from 'react-icons/si';
 import { FaDatabase, FaCode, FaLaptopCode, FaCloud, FaMobileAlt } from 'react-icons/fa';
 
@@ -39,25 +39,34 @@ const Skill: React.FC = () => {
         { name: 'React', icon: <SiReact />, level: 85, color: 'from-cyan-400 to-blue-500' },
         { name: '.NET', icon: <SiDotnet />, level: 80, color: 'from-purple-500 to-indigo-600' },
         { name: 'Angular', icon: <SiAngular />, level: 85, color: 'from-red-500 to-red-700' },
+        { name: 'Spring Boot', icon: <SiSpringboot />, level: 70, color: 'from-green-500 to-green-700' },
         { name: 'Git', icon: <SiGit />, level: 85, color: 'from-orange-500 to-red-600' },
         { name: 'GitHub Desktop', icon: <SiGithub />, level: 85, color: 'from-gray-700 to-gray-900' },
         { name: 'BrowserStack', icon: <FaMobileAlt />, level: 85, color: 'from-orange-400 to-orange-600' },
       ],
     },
+          {
+        category: 'Databases',
+        icon: <FaDatabase className="text-lg" />,
+        skills: [
+          { name: 'PostgreSQL', icon: <SiPostgresql />, level: 80, color: 'from-blue-600 to-indigo-600' },
+          { name: 'MySQL', icon: <SiMysql />, level: 80, color: 'from-cyan-500 to-blue-600' },
+          { name: 'MongoDB', icon: <SiMongodb />, level: 80, color: 'from-green-500 to-green-700' },
+        ],
+      },
     {
       category: 'Cloud & DevOps',
       icon: <FaCloud className="text-lg" />,
       skills: [
+        { name: 'Google Cloud Platform', icon: <FaCloud />, level: 75, color: 'from-blue-400 to-blue-600' },
         { name: 'Kubernetes', icon: <SiKubernetes />, level: 75, color: 'from-blue-500 to-blue-700' },
         { name: 'Docker', icon: <SiDocker />, level: 75, color: 'from-blue-400 to-cyan-500' },
-        { name: 'MongoDB', icon: <SiMongodb />, level: 80, color: 'from-green-500 to-green-700' },
-        { name: 'PostgreSQL', icon: <SiPostgresql />, level: 80, color: 'from-blue-600 to-indigo-600' },
       ],
     },
   ];
 
   return (
-    <section className="h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center pt-16">
+    <section className="min-h-screen bg-gradient-to-b from-gray-50 to-white flex items-center justify-center pt-16 pb-8">
       <div className="container mx-auto px-5 max-w-5xl">
         {/* Header */}
         <div className="text-center mb-4">
@@ -67,7 +76,7 @@ const Skill: React.FC = () => {
         </div>
 
         {/* Skill Categories */}
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {skillCategories.map((category, catIndex) => (
             <div key={catIndex} className="bg-white rounded-xl shadow-md p-4">
               {/* Category Header */}
@@ -79,13 +88,13 @@ const Skill: React.FC = () => {
               </div>
 
               {/* Skills Grid */}
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
                 {category.skills.map((skill, skillIndex) => (
                   <div 
                     key={skillIndex} 
                     className="bg-gray-50 rounded-lg p-3 text-center"
                   >
-                    <span className="text-2xl text-gray-700 block mb-1">
+                    <span className="mb-1 flex justify-center text-2xl text-gray-700">
                       {skill.icon}
                     </span>
                     <span className="font-medium text-gray-800 text-sm block">{skill.name}</span>
