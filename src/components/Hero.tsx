@@ -1,6 +1,6 @@
 import React from 'react'
 import { FaGithub, FaLinkedin, FaDownload, FaArrowDown } from 'react-icons/fa';
-import profileImage from '../assets/Aman1.jpg'; 
+import profileImage from '../assets/Picc.jpg'; 
 
 const Hero: React.FC = () => {
   const scrollToSection = (sectionId: string) => {
@@ -22,15 +22,15 @@ const Hero: React.FC = () => {
       <div className="container mx-auto px-6 text-center relative z-10">
         {/* Profile Image */}
         <div className="mb-6 animate-fade-in-down">
-          <img 
+                    <img
             src={profileImage}
-            alt="Amandeep Virdhi" 
-            className="w-36 h-36 rounded-full mx-auto border-4 border-white/30 shadow-2xl object-cover hover:scale-105 transition-transform duration-300" 
+            alt="Amandeep Virdhi"
+            className="w-36 h-36 rounded-full mx-auto border-4 border-white/30 shadow-2xl object-cover object-top hover:scale-105 transition-transform duration-300"
           />
         </div>
 
         {/* Name & Title */}
-        <div className="animate-fade-in-up">
+        {/* <div className="animate-fade-in-up">
           <h1 className="text-4xl md:text-6xl font-bold text-white mb-3 tracking-tight">
             Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">Amandeep Virdhi</span>
           </h1>
@@ -40,12 +40,27 @@ const Hero: React.FC = () => {
           <p className="text-base md:text-lg text-blue-300 mb-8 font-medium">
             Software Engineer | React & .NET | 1+ Year Experience
           </p>
-        </div>
+        </div> */}
+        {/* Name & Title */}
+          <div className="animate-fade-in-up">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-3 tracking-tight">
+              Hi, I’m{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400">
+                Amandeep Virdhi
+              </span>
+            </h1>
+            <p className="text-lg md:text-xl text-gray-300 mb-2">
+              Full-Stack Software Engineer
+            </p>
+            <p className="text-base md:text-lg text-blue-300 mb-8 font-medium">
+              React , .NET , SQL, GCP | 1+ year of experience
+            </p>
+          </div>
 
         {/* Buttons */}
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8 animate-fade-in-up animation-delay-200 px-4 sm:px-0">
           <a
-            href="https://drive.google.com/file/d/1_uuukvwxZg-gWrFYsguydw34amvrt6C1/view?usp=sharing"
+            href="https://drive.google.com/file/d/1E-vPrWlHUHcYP2IrOmRtmtlHtRhDzcyA/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             className="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full font-semibold hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300 flex items-center justify-center gap-2"

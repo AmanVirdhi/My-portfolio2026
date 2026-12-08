@@ -1,6 +1,6 @@
 import React from "react";
-import { FaBriefcase, FaCalendarAlt, FaMapMarkerAlt, FaCertificate, FaCheckCircle } from "react-icons/fa";
-import { SiAngular, SiTypescript, SiBootstrap, SiReact, SiDotnet, SiMongodb, SiPostgresql, SiKubernetes, SiDocker } from "react-icons/si";
+import { FaBriefcase, FaCalendarAlt, FaCertificate, FaCheckCircle } from "react-icons/fa";
+import { SiReact, SiDotnet, SiMongodb, SiPostgresql, SiKubernetes, SiMysql } from "react-icons/si";
 
 interface ExperienceItem {
   title: string;
@@ -10,52 +10,54 @@ interface ExperienceItem {
   description: string;
   techStack: { name: string; icon: React.ReactNode }[];
   achievements: string[];
-  certificateLink?: string;
+  experienceLetterLink?: string;
   gradient: string;
 }
 
 const Experience: React.FC = () => {
   const experiences: ExperienceItem[] = [
     {
-      title: "Software Engineer",
-      company: "S&P Global",
-      duration: "May 2025 - Present",
+      title: "Senior Associate",
+      company: "Innodata Inc.",
+      duration: "May 2026 – Sep 2026",
       location: "India",
-      description: "Working on Automotive Mastermind - a Predictive Analytics Platform for automotive retailers.",
+      description:
+        "Reviewed and optimized SQL queries to improve data accuracy and reliability.",
       techStack: [
-        { name: "React.js", icon: <SiReact /> },
-        { name: ".NET", icon: <SiDotnet /> },
-        { name: "MongoDB", icon: <SiMongodb /> },
         { name: "PostgreSQL", icon: <SiPostgresql /> },
-        { name: "Kubernetes", icon: <SiKubernetes /> },
+        { name: "MySQL", icon: <SiMysql /> },
       ],
       achievements: [
-        "Built scalable React UI components",
-        "Debugged .NET REST APIs",
-        "Deployed microservices on GCP",
-        "Increased test coverage to 80%",
+        "Validated complex SQL queries before production use",
+        "Fixed data issues in joins, filters, and aggregations",
+        "Optimized queries involving subqueries and window functions",
       ],
-      gradient: "from-red-500 to-orange-500",
+      experienceLetterLink: "https://drive.google.com/file/d/1q6GgFhkmehGd0975PGowjczxVFmXCbOr/view?usp=drive_link",
+      gradient: "from-teal-500 to-blue-500",
     },
     {
-      title: "Software Development Engineer",
-      company: "Nighwan Tech Pvt Ltd",
-      duration: "Mar - Sept 2024",
-      location: "India",
-      description: "Built HRMS web application for streamlining HR processes.",
-      techStack: [
-        { name: "Angular", icon: <SiAngular /> },
-        { name: "TypeScript", icon: <SiTypescript /> },
-        { name: "Bootstrap", icon: <SiBootstrap /> },
-      ],
-      achievements: [
-        "Built multiple dashboards",
-        "API integration for HR data",
-        "Fixed 200+ bugs",
-      ],
-      certificateLink: "https://drive.google.com/file/d/1x8EevvxeZ0BaKwDMbrud5ErGE66i2aGK/view?usp=sharing",
-      gradient: "from-blue-500 to-purple-500",
-    },
+  title: "Software Engineer",
+  company: "S&P Global",
+  duration: "May 2025 – May 2026",
+  location: "India",
+  description:
+    "Worked on Automotive Mastermind, a predictive analytics platform for automotive retailers.",
+  techStack: [
+    { name: "React.js", icon: <SiReact /> },
+    { name: ".NET", icon: <SiDotnet /> },
+    { name: "MongoDB", icon: <SiMongodb /> },
+    { name: "PostgreSQL", icon: <SiPostgresql /> },
+    { name: "Kubernetes", icon: <SiKubernetes /> },
+  ],
+  achievements: [
+    "Built and maintained React components for retailer workflows",
+    "Debugged .NET REST APIs and fixed frontend integration issues",
+    "Increased unit test coverage to 80%",
+    "Resolved code quality issues flagged by SonarCloud",
+  ],
+  experienceLetterLink: "https://drive.google.com/file/d/1gX8DhNjekjT3PR9Np1je1EEl2DbO_usn/view?usp=drive_link",
+  gradient: "from-red-500 to-orange-500",
+},
   ];
 
   return (
@@ -71,7 +73,10 @@ const Experience: React.FC = () => {
         {/* Experience Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {experiences.map((exp, index) => (
-            <div key={index} className="bg-white/10 backdrop-blur-lg rounded-xl p-4 border border-white/20 shadow-xl">
+            <div
+                key={index}
+                className="bg-white/10 rounded-xl p-4 border border-white/20 shadow-xl"
+              >
               {/* Header */}
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-3 pb-2 border-b border-white/20">
                 <div>
@@ -117,17 +122,19 @@ const Experience: React.FC = () => {
                 </div>
               </div>
 
-              {/* Certificate Button */}
-              {exp.certificateLink && (
+              {/* Experience Letter */}
+              {exp.experienceLetterLink && (
                 <a
-                  href={exp.certificateLink}
+                  href={exp.experienceLetterLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1 bg-gradient-to-r ${exp.gradient} text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:shadow-lg transition-all`}
+                  aria-label={`View experience letter from ${exp.company}`}
+                  className={`inline-flex items-center gap-2 bg-gradient-to-r ${exp.gradient} text-white px-3 py-1.5 rounded-full text-xs font-semibold hover:shadow-lg transition-all`}
                 >
-                  <FaCertificate /> Certificate
+                  <FaCertificate aria-hidden="true" />
+                  View Experience Letter
                 </a>
-              )}
+            )}
             </div>
           ))}
         </div>

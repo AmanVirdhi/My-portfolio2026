@@ -1,5 +1,5 @@
 import React from "react";
-import { FaExternalLinkAlt, FaAngular, FaServer, FaCode, FaDatabase, FaCloud } from "react-icons/fa";
+import {FaCloud } from "react-icons/fa";
 import { SiReact, SiDotnet, SiSqlite, SiMongodb, SiPostgresql, SiKubernetes } from "react-icons/si";
 
 interface ProjectItem {
@@ -13,45 +13,46 @@ interface ProjectItem {
 
 const Project: React.FC = () => {
   const projectData: ProjectItem[] = [
-    {
-      title: "Automotive Mastermind",
-      description: "Predictive Analytics Platform at S&P Global that enables automotive retailers to identify high-intent buyers and optimize sales strategies.",
-      features: ["Predictive Analytics", "Scalable UI", "Microservices", "80% Test Coverage"],
-      tech: [
-        { name: "React", icon: <SiReact /> },
-        { name: ".NET", icon: <SiDotnet /> },
-        { name: "MongoDB", icon: <SiMongodb /> },
-        { name: "PostgreSQL", icon: <SiPostgresql /> },
-        { name: "Kubernetes", icon: <SiKubernetes /> },
-        { name: "GCP", icon: <FaCloud /> },
-      ],
-      link: "",
-      gradient: "from-red-500 to-orange-500",
-    },
-    {
-      title: "Hostel Grievance System",
-      description: "A full-stack application to manage hostel-related issues with features like account creation, complaint submission, and CRUD operations.",
-      features: ["User Authentication", "Complaint Management", "Admin Dashboard", "CRUD Operations"],
-      tech: [
-        { name: "React", icon: <SiReact /> },
-        { name: ".NET", icon: <SiDotnet /> },
-        { name: "SQLite", icon: <SiSqlite /> },
-      ],
-      link: "https://amanvirdhi.github.io/Hostel-Grievance-System/",
-      gradient: "from-cyan-500 to-blue-500",
-    },
-    {
-      title: "HR Management System",
-      description: "Built multiple components such as Attendance, Employee Dashboard, Project Management, with API integration for real-time data.",
-      features: ["Attendance Tracking", "Employee Dashboard", "Project Management", "API Integration"],
-      tech: [
-        { name: "Angular", icon: <FaAngular /> },
-        { name: "REST APIs", icon: <FaCode /> },
-      ],
-      link: "https://drive.google.com/file/d/1XKczG_I3DoehMmGRMvH4hWuqz8vNvBCQ/view?usp=sharing",
-      gradient: "from-blue-500 to-purple-500",
-    },
-  ];
+  {
+    title: "Automotive Mastermind",
+    description: "S&P Global’s platform helps automotive retailers identify likely buyers. I maintained React components, fixed .NET API issues, and raised unit test coverage to 80%.",
+    features: [
+      "Buyer Prediction",
+      "React UI Development",
+      ".NET API Debugging",
+      "80% Unit Test Coverage",
+    ],
+    tech: [
+      { name: "React", icon: <SiReact /> },
+      { name: ".NET", icon: <SiDotnet /> },
+      { name: "MongoDB", icon: <SiMongodb /> },
+      { name: "PostgreSQL", icon: <SiPostgresql /> },
+      { name: "Kubernetes", icon: <SiKubernetes /> },
+      { name: "GCP", icon: <FaCloud /> },
+    ],
+    link: "",
+    gradient: "from-red-500 to-orange-500",
+  },
+  {
+    title: "AI-Powered Hostel Grievance System",
+    description:
+      "Students can submit and track hostel complaints. A .NET background service uses the Gemini API to summarize each complaint, classify it by category and priority, and suggest a resolution and the department best suited to handle it.",
+    features: [
+      "Complaint Tracking",
+      "AI Summaries",
+      "Category & Priority Detection",
+      "Resolution & Department Suggestions",
+    ],
+    tech: [
+      { name: "React", icon: <SiReact /> },
+      { name: ".NET", icon: <SiDotnet /> },
+      { name: "SQLite", icon: <SiSqlite /> },
+      { name: "Gemini API", icon: <FaCloud /> },
+    ],
+    link: "https://amanvirdhi.github.io/HgsReact-2026/",
+    gradient: "from-cyan-500 to-blue-500",
+  },
+];
 
   return (
     <section className="h-screen bg-gradient-to-b from-white to-gray-50 flex items-center justify-center pt-16">
@@ -80,9 +81,9 @@ const Project: React.FC = () => {
                 </h3>
                 
                 {/* Description */}
-                <p className="text-gray-600 text-sm mb-4 line-clamp-2">
-                  {project.description}
-                </p>
+                  <p className="text-gray-600 text-sm mb-4">
+                    {project.description}
+                  </p>
 
                 {/* Features */}
                 <div className="mb-4">
@@ -108,14 +109,16 @@ const Project: React.FC = () => {
                       </div>
                     ))}
                   </div>
-                  {/* <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r ${project.gradient} text-white rounded-full text-sm font-semibold hover:shadow-md transition-all`}
-                  >
-                    View <FaExternalLinkAlt className="text-xs" />
-                  </a> */}
+                  {project.link && (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex shrink-0 items-center rounded-full bg-gradient-to-r ${project.gradient} px-4 py-2 text-sm font-semibold text-white hover:shadow-md`}
+                    >
+                      Live Demo
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
