@@ -20,7 +20,7 @@ function App(): JSX.Element {
       <section id="experience" className="h-screen snap-start">
         <Experience />
       </section>
-      <section id="skills" className="h-screen snap-start">
+      <section id="skills" className="min-h-screen snap-start">
         <Skill />
       </section>
       <section id="projects" className="h-screen snap-start">
